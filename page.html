@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>CS55.13 Fall 2025 Week 2: React Import External Json - Ashley Souza</title>
+        <!-- load Jquery to load Json-->
+         <script src = "https://code.jquery.com/jquery-3.7.1.min.js"></script>
+         <!-- load Babel transplier to convert React's JSX markup to JS-->
+         <!-- load Babel in browser only if no build system-->
+         <script src = "https://unpkg.com/@babel/standalone/babel.min.js"></script> 
+    </head>
+    <body>
+        <!--create root element for react application-->
+        <div id="myApp"></div>
+        <!--load JS with react component-->
+        <script data-type="module" data-presets="react" type="text/babel">
+            "use strict";
+        // load react as JS module
+        import React from 'https://cdn.jsdelivr.net/npm/react@19.1.1/+esm';
+        // load createRoot
+        import { createRoot } from 'https://cdn.jsdelivr.net/npm/react-dom@19.1.1/client/+esm';
+        // define a react page component (JSX to get react to make html elements
+        function ProjectList(props) {
+            //return statement for component using JSX
+            return <div>
+                        <ol>
+                            {
+                                // use map() method to loop through array in props.List
+                                props.list.map(
+                                    (item,index) => (
+                                        <li key={index}>
+                                            <a href={item.link}>
+                                                {item.firstname}
+                                                </a>
+                                            </li>
+                                    )
+                                )
+                            }
+                        </ol>
+                   </div>
+        }
+        // use Jquery to load Json
+        // getJson 2 arguments: URL, function that gets Json
+        $.getJSON(
+            "anything",
+            function(jsonFromJquery) {
+                console.log(jsonFromJquery);
+                // get React going and build app
+                // find html element
+                const myElement = document. getElementById('myApp');
+                // call create root method
+                const myRoot = createRoot(myElement);
+                // now call react
+                myRoot.render(
+                    <ProjectList list={jsonFromJquery} />
+                );
+            }
+        
+        );
+        </script>
+    </body>
+</html>
