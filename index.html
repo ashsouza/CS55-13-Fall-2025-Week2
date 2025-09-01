@@ -19,7 +19,7 @@
         // load createRoot
         import { createRoot } from 'https://cdn.jsdelivr.net/npm/react-dom@19.1.1/client/+esm';
         // define a react page component (JSX to get react to make html elements
-        function ProjectList(props) {
+        function DataList(props) {
             //return statement for component using JSX
             return <div>
                         <ol>
@@ -51,7 +51,7 @@
                 const myRoot = createRoot(myElement);
                 // now call react
                 myRoot.render(
-                    <ProjectList list={jsonFromJquery} />
+                    <DataList list={jsonFromJquery} />
                 );
             }
         
